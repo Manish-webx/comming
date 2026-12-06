@@ -14,7 +14,7 @@
       <div class="container">
          <div class="row justify-content-center position-relative">
             <div class="col-lg-6 text-center">
-               <h1 class="text-white">About U</h1>
+               <h1 class="text-white">About Us</h1>
                <p class="text-white lead">Turning Dreams into Addresses: Your Journey, Our Expertise</p>
                <nav aria-label="breadcrumb">
                   <ol class="breadcrumb">
