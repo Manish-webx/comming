@@ -1,0 +1,70 @@
+@extends('layouts.master')
+
+@section('content')
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="page-title-box">
+                    <h4 class="page-title">Pages Master</h4>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="javascript:void(0);">Admin</a></li>
+                        <li class="breadcrumb-item"><a href="javascript:void(0);">Pages</a></li>
+                        <li class="breadcrumb-item active">Index</li>
+                    </ol>
+                    <!-- <div class="state-information d-none d-sm-block">
+                        <div class="text-center">
+                            <a class="btn btn-primary " href="{{ url('page/create') }}">Add</a>
+                        </div>
+                    </div> -->
+
+                </div>
+            </div>
+        </div>
+        <!-- end row -->
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card m-b-20">
+                    <div class="card-body">
+                        @include('sweetalert::alert')
+
+                        <table id="datatable" class="table table-bordered dt-responsive nowrap"
+                            style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Sr No.</th>
+                                    <th>Title</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+
+                            <tbody>
+                                @php $i=0; @endphp
+                                @foreach ($result as $key)
+                                    <tr>
+                                        <td>{{ ++$i }}</td>
+                                        <td>{{ $key->title }}</td>
+                                        <td>
+                                                <a href="{{ url('page/edit/'.$key->id) }}">
+                                                    <button type="button" class="btn btn-primary btn-sm">Edit</button>
+                                                </a>
+
+                                        </td>
+                                    </tr>
+                                @endforeach
+
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div> <!-- end col -->
+        </div> <!-- end row -->
+
+
+
+
+    </div> <!-- container-fluid -->
+@endsection

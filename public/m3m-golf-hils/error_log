@@ -1,0 +1,10 @@
+[20-Feb-2024 03:50:26 UTC] PHP Warning:  Undefined variable $site in /home/mzxj4rbv6g8t/public_html/m3mgolf-hills.in/send-mail.php on line 47
+[20-Feb-2024 03:50:26 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/mzxj4rbv6g8t/public_html/m3mgolf-hills.in/send-mail.php on line 47
+[20-Feb-2024 03:52:10 UTC] PHP Warning:  Undefined variable $site in /home/mzxj4rbv6g8t/public_html/m3mgolf-hills.in/send-mail.php on line 47
+[20-Feb-2024 03:52:10 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/mzxj4rbv6g8t/public_html/m3mgolf-hills.in/send-mail.php on line 47
+[21-Feb-2024 04:47:23 UTC] PHP Warning:  Undefined variable $site in /home/mzxj4rbv6g8t/public_html/m3mgolf-hills.in/send-mail.php on line 46
+[21-Feb-2024 04:47:23 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/mzxj4rbv6g8t/public_html/m3mgolf-hills.in/send-mail.php on line 46
+[28-Feb-2024 06:11:12 UTC] PHP Warning:  Undefined variable $site in /home/mzxj4rbv6g8t/public_html/comingkeys.com/public/m3m-golf-hils/send-mail.php on line 46
+[28-Feb-2024 06:11:12 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/mzxj4rbv6g8t/public_html/comingkeys.com/public/m3m-golf-hils/send-mail.php on line 46
+[03-Apr-2024 07:00:26 UTC] PHP Warning:  Undefined variable $site in /home/mzxj4rbv6g8t/public_html/comingkeys.com/public/m3m-golf-hils/send-mail.php on line 46
+[03-Apr-2024 07:00:26 UTC] PHP Warning:  Trying to access array offset on value of type null in /home/mzxj4rbv6g8t/public_html/comingkeys.com/public/m3m-golf-hils/send-mail.php on line 46
