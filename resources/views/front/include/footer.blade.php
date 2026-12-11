@@ -10,6 +10,18 @@
     margin-inline-start: 0px;
     margin-inline-end: 0px;
 }
+#loginModal .modal-header{
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
+}
+#loginModal #loginModalLabel{
+    margin: 0;
+}
+#loginModal .btn-close{
+    margin: 0;
+}
 </style>
 <footer class="footer border-top space-ptb">
   <div class="container">

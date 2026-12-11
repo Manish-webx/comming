@@ -181,15 +181,34 @@ function seo_default_meta($url, $context = [])
     // 4. Property category / search / listing routes
     $type = seo_clean_text($context['type'] ?? '');
     if (strpos($path, '/property/') === 0 || $path === '/property-search' || $path === '/properties') {
-        $searchQ = seo_clean_text($query['q'] ?? '');
-        if ($type !== '') {
-            $label = ucwords($type) . ' Properties in Gurgaon';
-        } elseif ($searchQ !== '') {
-            $label = ucwords($searchQ) . ' Properties in Gurgaon';
+        $categoryDefaults = [
+            '/property/shop-cum-office-sco' => [
+                'title' => 'Shop Cum Office Spaces for Business and Investment',
+                'label' => 'Shop Cum Office Spaces for Business and Investment',
+            ],
+            '/property/residential' => [
+                'title' => 'Luxury Apartments for Sale in Gurgaon',
+                'label' => 'Luxury Apartments for Sale in Gurgaon',
+            ],
+            '/property/commercial' => [
+                'title' => 'Find the Right Commercial Property for Your Business or Investment',
+                'label' => 'Commercial Properties in Gurgaon',
+            ],
+        ];
+        if (isset($categoryDefaults[$path]) && !$pageNum) {
+            $title = $categoryDefaults[$path]['title'];
+            $label = $categoryDefaults[$path]['label'];
         } else {
-            $label = 'Verified Properties in Gurgaon';
+            $searchQ = seo_clean_text($query['q'] ?? '');
+            if ($type !== '') {
+                $label = ucwords($type) . ' Properties in Gurgaon';
+            } elseif ($searchQ !== '') {
+                $label = ucwords($searchQ) . ' Properties in Gurgaon';
+            } else {
+                $label = 'Verified Properties in Gurgaon';
+            }
+            $title = seo_fit_title($label . $pageTag, 'Coming Keys', 30, 60, 'Delhi NCR');
         }
-        $title = seo_fit_title($label . $pageTag, 'Coming Keys', 30, 60, 'Delhi NCR');
         $desc = seo_fit_description(
             "Browse {$label}{$pageTag} with verified floor plans, RERA details, location highlights, and transparent pricing.",
             'Schedule a site visit with Coming Keys for zero-brokerage guidance.'
@@ -202,8 +221,13 @@ function seo_default_meta($url, $context = [])
     if ($path === '/blogs') {
         $searchQ = seo_clean_text($query['q'] ?? '');
         $catId = seo_clean_text($query['category'] ?? '');
-        $prefix = $searchQ !== '' ? "Real Estate Blogs: {$searchQ}" : ($catId !== '' ? "Property Guides Category {$catId}" : 'Gurgaon Real Estate News & Blogs');
-        $title = seo_fit_title($prefix . $pageTag, 'Coming Keys', 30, 60, 'Property Insights');
+        if ($searchQ === '' && $catId === '' && !$pageNum) {
+            $title = 'Property Guides and Insights in Gurgaon';
+            $prefix = 'Property Guides and Insights in Gurgaon';
+        } else {
+            $prefix = $searchQ !== '' ? "Real Estate Blogs: {$searchQ}" : ($catId !== '' ? "Property Guides Category {$catId}" : 'Property Guides and Insights in Gurgaon');
+            $title = seo_fit_title($prefix . $pageTag, 'Coming Keys', 30, 60, 'Property Insights');
+        }
         $desc = seo_fit_description(
             "Read {$prefix}{$pageTag} covering Gurgaon residential launches, commercial investments, RERA guides, and market trends.",
             'Stay updated with Coming Keys property advisors.'
@@ -239,7 +263,7 @@ function seo_default_meta($url, $context = [])
             'desc' => 'Discover Coming Keys CSR programs, community welfare drives, and social connect initiatives led by RVS Comingkeys Private Limited in Gurgaon.',
         ],
         '/awards-recognition' => [
-            'title' => 'Awards & Achievements | Coming Keys Gurgaon',
+            'title' => 'Our Industry Recognition and Milestones',
             'desc' => 'Explore industry awards, top channel partner recognitions, and sales milestones achieved by Coming Keys across leading developers in Gurgaon.',
         ],
         '/life-at-coming-key' => [

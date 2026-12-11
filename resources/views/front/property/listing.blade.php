@@ -36,9 +36,9 @@ $headings = [
     {{ $headings[$type]['h1'] ?? (!empty(request('q')) ? 'Properties for "' . request('q') . '" in Gurgaon & Delhi' : 'Properties in Gurgaon & Delhi') }}
 </h1>
 
-<h2 class="text-white lead customH2">
+<p class="text-white lead customH2">
     {{ $headings[$type]['h2'] ?? 'Find Your Ideal Property' }}
-</h2>
+</p>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="{{url('/')}}">Home</a></li>
