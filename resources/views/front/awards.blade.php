@@ -15,7 +15,7 @@
   <div class="container">
     <div class="row justify-content-center position-relative">
       <div class="col-lg-6 text-center">
-        <h2 class="text-white letterSpacing0">Awards and Achievements of Coming Keys</h2>
+        <h1 class="text-white letterSpacing0">Awards and Achievements of Coming Keys</h1>
         <h2 class="text-white lead customH2 ">Our Industry Recognition and Milestones</h2>
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">

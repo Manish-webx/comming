@@ -32,9 +32,9 @@ $headings = [
 ];
 @endphp
 
-<h2 class="text-white letterSpacing0">
-    {{ $headings[$type]['h1'] ?? 'Properties in Gurgaon & Delhi' }}
-</h2>
+<h1 class="text-white letterSpacing0">
+    {{ $headings[$type]['h1'] ?? (!empty(request('q')) ? 'Properties for "' . request('q') . '" in Gurgaon & Delhi' : 'Properties in Gurgaon & Delhi') }}
+</h1>
 
 <h2 class="text-white lead customH2">
     {{ $headings[$type]['h2'] ?? 'Find Your Ideal Property' }}

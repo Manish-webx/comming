@@ -15,7 +15,7 @@
   <div class="container">
     <div class="row justify-content-center position-relative">
       <div class="col-lg-7 text-center">
-        <h2 class="text-white letterSpacing0">Latest Real Estate News and Updates</h2>
+        <h1 class="text-white letterSpacing0">Latest Real Estate News and Updates</h1>
         <h2 class="text-white lead customH2 ">Property Guides and Insights in Gurgaon</h2>
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">

@@ -14,7 +14,7 @@
 <link rel="canonical" href="{{url()->current()}}" />
 <meta name="robots" content="index, follow">
 <link rel="shortcut icon" href="{{ URL::asset('front/images/favicon-16x16.png') }}">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 
 <script type='text/javascript' src="{{ URL::asset('front/js/jquery/3.1.1/jquery.min.js') }}"></script>                         

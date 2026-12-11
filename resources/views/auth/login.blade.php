@@ -12,7 +12,7 @@
             </h3>
 
             <div class="p-3">
-                <h4 class="text-muted font-18 m-b-5 text-center">Welcome Back !</h4>
+                <h1 class="text-muted font-18 m-b-5 text-center">Coming Keys Login</h1>
                 <p class="text-muted text-center">Sign in to continue ...</p>
 
                 <form method="POST" action="{{ route('login') }}">

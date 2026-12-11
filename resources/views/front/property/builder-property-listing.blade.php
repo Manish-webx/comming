@@ -56,7 +56,7 @@
                             </div>
                             <div class="col-lg-7 col-md-6 col-sm-7">
                                 <div class="agent-details">
-                                    <h3>{{$builder->title}}</h3>
+                                    <h1 class="h3">{{$builder->title}}</h1>
                                     <ul class="address-list">
                                         <li><span>Location: </span> {{$builder->location}}</li>
                                         <li><span>Mobile:</span> {{$builder->mobile}}</li>

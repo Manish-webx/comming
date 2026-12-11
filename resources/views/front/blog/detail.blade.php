@@ -5,7 +5,7 @@
   <div class="container">
     <div class="row justify-content-center position-relative">
       <div class="col-lg-6 text-center">
-        <h1 class="text-white">Blogs</h1>
+        <div class="h1 text-white">Blogs</div>
         <p class="text-white lead">Let success motivate you. Find a picture of what epitomizes success to you and then pull it out when you.</p>
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
@@ -25,7 +25,7 @@
             <div class="blog-detail">
                <div class="blog-post-02 mb-0">
                   <div class="blog-post-title mt-0">
-                     <h2>{{ $blog->title }}</h2>
+                     <h1 class="h2">{{ $blog->title }}</h1>
                   </div>
                   <div class="blog-post-footer border-0 justify-content-start">
                      <div class="blog-post-time ms-0">

@@ -1,8 +1,14 @@
 
 <meta charset="utf-8">
-{!! get_meta_data(url()->full()) !!}   <?php /*url()->current()*/  ?>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{!! get_meta_data(url()->full(), [
+    'property' => $property ?? null,
+    'blog' => $blog ?? null,
+    'builder' => $builder ?? null,
+    'type' => $type ?? null,
+    'page_data' => $page_data ?? null,
+]) !!}   <?php /*url()->current()*/  ?>
     <meta name="author" content="RVS COMINGKEYS PRIVATE LIMITED" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   
    <!-- Favicon -->
     <link rel="shortcut icon" type="image/x-icon" href="{{url('assets/images/favicon-32x32.png')}}" />
