@@ -5579,16 +5579,12 @@ textarea.parsley-error {
     text-align: center;
 }
 .navPanel .link1 {
-    left: 148px;
-    top: 18px;
-}
-.navPanel .link2 {
-    left: 65px;
-    top: 52px;
+    left: 112px;
+    top: 32px;
 }
 .navPanel .link3 {
-    left: 20px;
-    top: 132px;
+    left: 34px;
+    top: 96px;
 }
 
 .navPanel .link figure img {

@@ -45,7 +45,7 @@ class MetatagController extends Controller
             Metatag::create([
                     'title'=>$request->title,
                     'keyword'=>$request->keyword,
-                    'url'=>$request->url,
+                    'url'=>trim((string) $request->url),
                     'description'=>$request->description,
                     'extra_script'=> $request->extra_script,
                 ]);
@@ -90,7 +90,7 @@ class MetatagController extends Controller
         Metatag ::find($id)->update([
             'title'=>$request->title,
             'keyword'=>$request->keyword,
-            'url'=>$request->url,
+            'url'=>trim((string) $request->url),
             'description'=>$request->description,
             'extra_script'=> $request->extra_script,
         ]);

@@ -26,7 +26,8 @@
         color: #000;
         font-size: 24px;
         text-transform: capitalize;
-            font-weight: 400;
+        font-weight: 400;
+        letter-spacing: normal;
     }
     .testimonial-video1 {
     padding: 10px;
@@ -43,6 +44,9 @@
    <div class="container">
       <div class="row"> 
          <div class="col-md-12">
+        <div class="section-title mb-4">
+            <h2>CSR - Corporate Social Responsibility</h2>
+        </div>
         @foreach ($services as $key)
         
                 <div class="row" style="margin-bottom: 10px;">
@@ -53,7 +57,7 @@
                     </div>
                     <div class="col-lg-9">
                         <div class="section-title" style="margin-bottom: 25px;">
-                            <div class="customh2">{{$key->title}}</div>
+                            <h3 class="customh2">{{$key->title}}</h3>
                         </div>
                         <div class="about-text res-box"><p>{!! $key->description !!}</p><br>
                         <ul class="post-meta" style="list-style: none; padding-left: 0px;">

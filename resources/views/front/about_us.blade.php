@@ -8,6 +8,27 @@
          letter-spacing: -2.2px;
          font-family: "Rubik", sans-serif;
       }
+      .aboutH3 {
+         font-size: 30px;
+         font-weight: 400;
+         letter-spacing: -2.0px;
+      }
+      .aboutH4 {
+         font-size: 26px;
+         font-weight: 400;
+         letter-spacing: -1.0px;
+      }
+      .aboutH5 {
+         font-size: 22px;
+         font-weight: 400;
+         letter-spacing: -1.0px;
+      }
+      .visionMissionBox h3 {
+         font-size: 33px;
+         color: #0f2b7f;
+         font-family: "Didot";
+         margin-bottom: 30px;
+      }
    </style>
    <section class="page-title bg-holder bg-overlay-black-50"
       style="background: url({{ url('assets/front/images/bg/02.jpg') }});">
@@ -31,8 +52,8 @@
          <div class="row">
             <div class="col-lg-6 col-md-6 col-sm-6">
                <div class="row">
-                  <h3><a>About Coming Keys</a></h3>
-                  <h5><a>A Unit of RVS COMINGKEYS PRIVATE LIMITED</a></h5>
+                  <h2 class="aboutH3"><a>About Coming Keys</a></h2>
+                  <h3 class="aboutH5"><a>A Unit of RVS COMINGKEYS PRIVATE LIMITED</a></h3>
                   <br>
                   <p class="para-bold"> </p>
                   <p class="para" align="justify">Welcome to <strong>Coming Keys</strong>, your trusted partner in the real
@@ -82,8 +103,8 @@
                <div class="mission-content">
                   <div class="section-title1 mb-40">
                      <!--<span class="sub-title1">FOUNDER'S MESSAGE</span>-->
-                     <h4 class="title">Mr. Rajan Raheja</h4>
-                     <h4 class="title">15+ years of leadership in real estate sector</h4>
+                     <p class="title aboutH4 mb-2">Mr. Rajan Raheja</p>
+                     <h2 class="title aboutH4">15+ years of leadership in real estate sector</h2>
                   </div>
                   <div align="justify"><strong>Rajan Raheja</strong>, a visionary leader behind Coming Keys, is the first
                      generation entrepreneur of the family and is an acknowledged expert of the Indian Real Estate market.
@@ -198,7 +219,7 @@
                <div class="mission-content">
                   <div class="section-title1">
                      <span class="sub-title1"><strong>Why Choose Us ?</strong></span>
-                     <h4 class="title">"We're the key to your real estate success"</h4>
+                     <h2 class="title aboutH4">"We're the key to your real estate success"</h2>
                   </div>
                   <div align="justify">Coming Keys Real Estate is your ideal choice for a real estate partner. Our
                      expertise, personalized service, and commitment to your best interests set us apart. We measure our
@@ -220,7 +241,7 @@
                      <div class="testimonial visionMissionBox">
                         <div class="testimonial-item "
                            style="background:#ffffff; padding: 25px; border-right: 2px solid #f9efd6;">
-                           <h4>VISION</h4>
+                           <h3>VISION</h3>
                            <p class="testimonial-content" style="color:#000; font-size: 17px;">
                            <div class="testimonial-quote"
                               style="margin-bottom:0px; color: rgb(145 143 143 / 20%); display:inline; margin-right:5px;">
@@ -239,7 +260,7 @@
                   <div class="col-lg-6">
                      <div class="testimonial visionMissionBox">
                         <div class="testimonial-item visionMissionBox" style="background:#ffffff; padding: 25px;">
-                           <h4>MISSION</h4>
+                           <h3>MISSION</h3>
                            <p class="testimonial-content" style="color:#000; font-size: 17px;">
                            <div class="testimonial-quote"
                               style="margin-bottom:0px; color: rgb(145 143 143 / 20%); display:inline; margin-right:5px; ">
@@ -324,7 +345,7 @@
          <div class="row">
             <div class="col-12">
                <div class="section-title">
-                  <h2 align="center">Awards & Recognitions</h2>
+                  <h2 align="center">Awards and Industry Recognitions</h2>
                </div>
 
                <div class="carousel-gallery popup-gallery">

@@ -312,34 +312,132 @@ function seo_default_meta($url, $context = [])
     return ['title' => $title, 'description' => $desc, 'keywords' => 'Coming Keys, Gurgaon real estate'];
 }
 
+function seo_find_metatag($url)
+{
+    $rawUrl = trim((string) $url);
+    $parsed = parse_url($rawUrl);
+    $path = '/' . trim($parsed['path'] ?? '', '/');
+    if ($path === '//') {
+        $path = '/';
+    }
+    $query = isset($parsed['query']) && $parsed['query'] !== '' ? $parsed['query'] : '';
+
+    $pathVariants = [$path];
+    if ($path !== '/') {
+        $pathVariants[] = $path . '/';
+    }
+    if (strpos($path, '/property-detail/') === 0) {
+        $alt = '/properties/' . substr($path, strlen('/property-detail/'));
+        $pathVariants[] = $alt;
+        $pathVariants[] = $alt . '/';
+    } elseif (strpos($path, '/properties/') === 0) {
+        $alt = '/property-detail/' . substr($path, strlen('/properties/'));
+        $pathVariants[] = $alt;
+        $pathVariants[] = $alt . '/';
+    }
+    $pathVariants = array_values(array_unique($pathVariants));
+
+    $hosts = [
+        'https://www.comingkeys.com',
+        'https://comingkeys.com',
+        'http://www.comingkeys.com',
+        'http://comingkeys.com',
+        '',
+    ];
+
+    $candidates = [];
+    if ($rawUrl !== '') {
+        $candidates[] = $rawUrl;
+    }
+    if ($query !== '') {
+        foreach ($pathVariants as $p) {
+            foreach ($hosts as $h) {
+                $candidates[] = ($h !== '' ? $h . $p : $p) . '?' . $query;
+            }
+        }
+    }
+    foreach ($pathVariants as $p) {
+        foreach ($hosts as $h) {
+            if ($h !== '') {
+                $candidates[] = $h . $p;
+            } else {
+                $candidates[] = $p;
+                if ($p !== '/') {
+                    $candidates[] = ltrim($p, '/');
+                }
+            }
+        }
+    }
+    $candidates = array_values(array_unique(array_filter($candidates, fn($v) => $v !== '')));
+
+    $rows = DB::table('metatag')
+        ->whereIn(DB::raw('TRIM(url)'), $candidates)
+        ->orderBy('id', 'desc')
+        ->get();
+
+    if ($rows->isEmpty()) {
+        return null;
+    }
+
+    $byUrl = [];
+    foreach ($rows as $row) {
+        $key = trim((string) $row->url);
+        $hasContent = trim((string) ($row->title ?? '')) !== '' || trim((string) ($row->description ?? '')) !== '';
+        if (!isset($byUrl[$key]) || ($hasContent && trim((string) ($byUrl[$key]->title ?? '')) === '' && trim((string) ($byUrl[$key]->description ?? '')) === '')) {
+            $byUrl[$key] = $row; // newest non-empty row (orderBy id desc) wins
+        }
+    }
+
+    // Prefer exact query-matching candidate first, then highest-id row with content
+    foreach ($candidates as $cand) {
+        if (isset($byUrl[$cand])) {
+            $r = $byUrl[$cand];
+            if (trim((string) ($r->title ?? '')) !== '' || trim((string) ($r->description ?? '')) !== '') {
+                return $r;
+            }
+        }
+    }
+
+    return $rows->first();
+}
+
 function get_meta_data($url, $context = [])
 {
     $meta_str = "";
     $meta_data = null;
 
     try {
-        $meta_data = DB::table('metatag')->where(['url' => $url])->first();
-        if (empty($meta_data)) {
-            $parsed = parse_url((string) $url);
-            $path = '/' . ltrim($parsed['path'] ?? '', '/');
-            $prodUrl = 'https://www.comingkeys.com' . ($path === '/' ? '/' : $path);
-            if (!empty($parsed['query'])) {
-                $prodUrl .= '?' . $parsed['query'];
-            }
-            $meta_data = DB::table('metatag')->where(['url' => $prodUrl])->first();
-        }
+        $meta_data = seo_find_metatag($url);
     } catch (\Throwable $e) {
         $meta_data = null;
     }
 
     $defaults = seo_default_meta($url, $context);
+    $modelTitle = '';
+    $modelDesc = '';
+    $modelKeywords = '';
+    foreach (['property', 'blog'] as $modelKey) {
+        $obj = $context[$modelKey] ?? null;
+        if (is_object($obj)) {
+            if ($modelTitle === '' && !empty($obj->meta_title)) {
+                $modelTitle = seo_clean_text($obj->meta_title);
+            }
+            if ($modelDesc === '' && !empty($obj->meta_description)) {
+                $modelDesc = seo_clean_text($obj->meta_description);
+            }
+            if ($modelKeywords === '' && !empty($obj->meta_keywords)) {
+                $modelKeywords = seo_clean_text($obj->meta_keywords);
+            }
+        }
+    }
+
     $dbTitle = !empty($meta_data->title) ? seo_clean_text($meta_data->title) : '';
     $dbDesc = !empty($meta_data->description) ? seo_clean_text($meta_data->description) : '';
     $dbKeywords = !empty($meta_data->keyword) ? seo_clean_text($meta_data->keyword) : '';
 
-    $finalTitle = $dbTitle !== '' ? $dbTitle : $defaults['title'];
-    $finalDesc = $dbDesc !== '' ? $dbDesc : $defaults['description'];
-    $finalKeywords = $dbKeywords !== '' ? $dbKeywords : $defaults['keywords'];
+    $finalTitle = $dbTitle !== '' ? $dbTitle : ($modelTitle !== '' ? $modelTitle : $defaults['title']);
+    $finalDesc = $dbDesc !== '' ? $dbDesc : ($modelDesc !== '' ? $modelDesc : $defaults['description']);
+    $finalKeywords = $dbKeywords !== '' ? $dbKeywords : ($modelKeywords !== '' ? $modelKeywords : $defaults['keywords']);
 
     $safeTitle = htmlspecialchars($finalTitle, ENT_QUOTES, 'UTF-8');
     $safeDesc = htmlspecialchars($finalDesc, ENT_QUOTES, 'UTF-8');

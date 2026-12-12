@@ -28,7 +28,7 @@
             <i class="flaticon-customer text-primary fa-3x"></i>
           </div>
           <div class="feature-info-content">
-            <h6 class="text-black mb-3">Best talented people</h6>
+            <h2 class="h6 text-black mb-3">Best talented people</h2>
             <p>Remind yourself the only thing stopping you is yourself.</p>
           </div>
         </div>
@@ -39,7 +39,7 @@
             <i class="flaticon-chat-1 text-primary fa-3x"></i>
           </div>
           <div class="feature-info-content">
-            <h6 class="text-black mb-3">Easy to communicate</h6>
+            <h2 class="h6 text-black mb-3">Easy to communicate</h2>
             <p>Success is something of which we all want more.</p>
           </div>
         </div>
@@ -50,7 +50,7 @@
             <i class="flaticon-article text-primary fa-3x"></i>
           </div>
           <div class="feature-info-content">
-            <h6 class="text-black mb-3">Easy to find listing</h6>
+            <h2 class="h6 text-black mb-3">Easy to find listing</h2>
             <p>Most people believe that success is difficult.</p>
           </div>
         </div>
@@ -61,7 +61,7 @@
             <i class="flaticon-internet text-primary fa-3x"></i>
           </div>
           <div class="feature-info-content">
-            <h6 class="text-black mb-3">Recruitment option</h6>
+            <h2 class="h6 text-black mb-3">Recruitment option</h2>
             <p>believing in yourself and those around you.</p>
           </div>
         </div>
@@ -72,7 +72,10 @@
 <!--=================================
 Frequently asked questions -->
 <style>
- .card-body h1,h2,h3,h4{
+ .card-body h1,
+ .card-body h2,
+ .card-body h3,
+ .card-body h4{
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0px;
@@ -90,13 +93,17 @@ Frequently asked questions -->
         @foreach ($faqs as $k => $key)  
           <div class="card">
             <div class="card-header" id="headingOne">
-              <h5 class="accordion-title mb-0">
+              <h2 class="accordion-title h5 mb-0">
               <button class="btn btn-link d-flex align-items-center" data-bs-toggle="collapse" data-bs-target="#collapseOne_{{$key->id}}" aria-expanded="true" aria-controls="collapseOne_{{$key->id}}">{{$key->title}} <i class="fas fa-chevron-down fa-xs"></i></button>
-              </h5>
+              </h2>
             </div>
             <div id="collapseOne_{{$key->id}}" class="collapse @if($k==0) show @endif accordion-content" aria-labelledby="headingOne" data-bs-parent="#accordion">
               <div class="card-body">
-              {!! $key->description !!}
+              @php
+                $jobDesc = preg_replace('/<(\/?)h[1-3]\b([^>]*)>/i', '<$1h3$2>', (string) $key->description);
+                $jobDesc = preg_replace('/<(\/?)h[4-6]\b([^>]*)>/i', '<$1h4$2>', $jobDesc);
+              @endphp
+              {!! $jobDesc !!}
               <!--<p>To apply on this job, email your resume at hr@comingkeys.com</p>-->
               </div>
             </div>

@@ -184,9 +184,6 @@ Modal login -->
   <div class="link link1">
     <a href="tel:9355558585"><figure><img class="callback" src="{{ url('assets/front/icon/') }}/call.png" alt="callback"></figure>
     <span>Call Now</span></a></div>
-  <div class="link link2">
-    <figure><a data-bs-toggle="modal" data-bs-target="#loginModal"><img class="meeting" src="{{ url('assets/front/icon/') }}/meeting.png" alt="meeting"></a></figure>
-    <span>Meeting</span></div>
   <div class="link link3">
     <a href="https://api.whatsapp.com/send?phone=9355558585&text=Hello,I am interested in property coming keys.">
         <figure><img class="img-responsive" src="{{ url('assets/front/icon/') }}/whatsapp.png" alt="whatsup"></figure></a>
