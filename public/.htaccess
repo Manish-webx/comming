@@ -5,6 +5,9 @@
 
     RewriteEngine On
 
+    # Return 410 Gone for spam shop URLs
+    RewriteRule ^(public/)?shop(/.*)?$ - [G,L,NC]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

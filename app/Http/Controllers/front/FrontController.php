@@ -156,7 +156,7 @@ class FrontController extends Controller
     
     public function page_not_found()
     {      
-        return view('front/404_page_not_found');
+        return response()->view('front/404_page_not_found', [], 404);
     }
 }
 

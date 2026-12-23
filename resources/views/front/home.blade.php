@@ -69,10 +69,25 @@
     font-weight: 500;
     letter-spacing: -0.5px;
 }
+.homeBanner {
+    background-image: url('{{ url('assets/front/images/home-desktop-banner.jpeg') }}');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+.homeBanner .container {
+    position: relative;
+    z-index: 2;
+}
+@media (max-width: 767px) {
+    .homeBanner {
+        background-image: url('{{ url('assets/front/images/home-banner-mobile.webp') }}');
+    }
+}
 </style>
 <!--=================================
 banner -->
-<section class="banner h-100vh bg-holder bg-overlay-black-50 bg-overlay-half-top" data-jarallax='{"speed": 0.6}' data-jarallax-video="mp4:{{url('assets/front/home-video.mp4')}}">
+<section class="banner h-100vh bg-holder bg-overlay-black-50 bg-overlay-half-top homeBanner">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-7">

@@ -37,15 +37,20 @@ Artisan::call('route:cache');
 |
 */
 
-Auth::routes();
+Auth::routes(['register' => false]);
 
-// 404 redirect pages
+Route::any('/public/shop/{any?}', function () {
+    return response()->view('front/404_page_not_found', [], 410);
+})->where('any', '.*');
+
+Route::any('/shop/{any?}', function () {
+    return response()->view('front/404_page_not_found', [], 410);
+})->where('any', '.*');
+
+// 404 fallback
 Route::fallback(function () {
-    return Redirect::to('/page-not-found', 301);
-    //return abort(404);
-    //return view('front/404_page_not_found');
+    return response()->view('front/404_page_not_found', [], 404);
 });
-// 404 redirect pages
 
 Route::get('admin', function () {
     return view('auth/login');
@@ -257,10 +262,3 @@ Route::any('/property-detail/{slug}',[FrontPropertyController::class,'details'])
 Route::get('/life-at-coming-key',[FrontController::class,'lifeAtComingKeys']);
 Route::get('/gallery',[FrontController::class,'gallery'])->name('gallery');
 Route::get('/awards-recognition',[FrontController::class,'awardsRecognition']);
-
-Route:: get('generate_pwd', function () {
-    $raw_pwd = Str::random(8);
-    $hashedPassword = Hash::make($raw_pwd);
-    DB::table('users')->where('id', '1')->update(['password' => $hashedPassword]);
-   return $raw_pwd.' - '.$hashedPassword;
-});
