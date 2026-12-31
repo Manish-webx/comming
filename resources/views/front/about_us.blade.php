@@ -126,7 +126,7 @@
             </div>
             <div class="col-lg-6">
                <div class="mission-img">
-                  <img decoding="async" src="{{ url('assets/front/images/about/mr-rajan-raheja.jpeg') }}"
+                  <img decoding="async" src="{{ url('assets/front/images/about/Rajan-Raheja-1.jpeg') }}"
                      alt="CEO Rajan Raheja" style="width:100%; border-radius: 10px;">
                </div>
             </div>
